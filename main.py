@@ -36,5 +36,30 @@ def scrape_web(url: str) -> str:
     """
     return scrape_web_content(url)
 
+@mcp.tool
+def count_word_in_url(url: str, word: str) -> dict:
+    """
+    Count how many times a specific word appears in a web page.
+
+    Args:
+        url: The URL of the web page to analyze
+        word: The word to count (case-insensitive)
+
+    Returns:
+        A dictionary with the count and additional information
+    """
+    content = scrape_web_content(url)
+    # Convert to lowercase for case-insensitive matching
+    content_lower = content.lower()
+    word_lower = word.lower()
+    count = content_lower.count(word_lower)
+
+    return {
+        "url": url,
+        "word": word,
+        "count": count,
+        "content_length": len(content)
+    }
+
 if __name__ == "__main__":
     mcp.run()

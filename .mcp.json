@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "doc-mcp": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/home/pebueno/Workarea/doc-mcp",
+        "run",
+        "python",
+        "main.py"
+      ]
+    }
+  }
+}
